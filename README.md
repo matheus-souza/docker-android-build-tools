@@ -1,6 +1,5 @@
 # Docker Android Build Tools
 
-[![build](https://img.shields.io/github/workflow/status/matheus-souza/docker-android-build-tools/Publish%20Docker%20image%20on%20Docker%20Hub)](https://github.com/matheus-souza/docker-android-build-tools/actions)
 [![Docker Image CI](https://github.com/matheus-souza/docker-android-build-tools/actions/workflows/publish-image-dockerhub.yml/badge.svg)](https://hub.docker.com/r/matheussouza/docker-android-build-tools)
 [![Codacy Badge](https://app.codacy.com/project/badge/Grade/d6a41afc8de34494b075ce42b6be8f19)](https://www.codacy.com/gh/matheus-souza/docker-android-build-tools/dashboard?utm_source=github.com&utm_medium=referral&utm_content=matheus-souza/docker-android-build-tools&utm_campaign=Badge_Grade)
 [![Docker Image Size](https://badgen.net/docker/size/matheussouza/docker-android-build-tools?icon=docker&label=image%20size)](https://hub.docker.com/r/matheussouza/docker-android-build-tools)
