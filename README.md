@@ -8,6 +8,12 @@
 
 An optimized **Docker** image that includes the **Android SDK**.
 
+| | |
+|---|---|
+| **Problem** | Every Android CI job installs the SDK, a JDK and fastlane before it can build. That is slow, and the versions drift between projects. |
+| **Solution** | One public image with everything preinstalled, built from the `Dockerfile` in this repository and published to Docker Hub by GitHub Actions. A `slim` variant skips the Android SDK. |
+| **Result** | 400+ pulls on [Docker Hub](https://hub.docker.com/r/matheussouza/docker-android-build-tools). The JDK is JetBrains Runtime 21, the same one Android Studio uses, so CI builds match local builds. |
+
 ## What Is Inside
 
 It includes the following components:
