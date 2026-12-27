@@ -13,15 +13,15 @@ An optimized **Docker** image that includes the **Android SDK**.
 
 It includes the following components:
 
--   Debian 12 (bookworm)
--   Java: JetBrains Runtime (JBR) 21.0.13.1, the same JDK that Android Studio ships
--   Android SDK platform: 33
--   Android build tools: 33.0.0
--   Android platform tools
--   cmake (3.25.1)
--   Python (3.11)
--   Ruby (3.1.2), RubyGems (3.3.15)
--   fastlane (2.240.1)
+- Debian 12 (bookworm)
+- Java: JetBrains Runtime (JBR) 21.0.13.1, the same JDK that Android Studio ships
+- Android SDK platform: 33
+- Android build tools: 33.0.0
+- Android platform tools
+- cmake (3.25.1)
+- Python (3.11)
+- Ruby (3.1.2), RubyGems (3.3.15)
+- fastlane (2.240.1)
 
 The `slim` image has the same tools without the Android SDK.
 
