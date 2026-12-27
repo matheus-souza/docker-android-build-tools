@@ -1,4 +1,26 @@
-FROM openjdk:17-slim
+FROM debian:bookworm-slim
+
+SHELL ["/bin/bash", "-o", "pipefail", "-c"]
+
+# JetBrains Runtime (JBR) 21: the same JDK that Android Studio ships.
+# Download it from JetBrains and check the pinned SHA-512 before use.
+ARG JBR_VERSION="21.0.13.1"
+ARG JBR_BUILD="b1163.136"
+ARG JBR_SHA512="44f538a9df789f72fb3ff6f6ed7e702fb4809696d7958d7d7fb5de652bfabc3786f1415786267cc40c3357a9d81093bd11f746911b03f5295f001ece8dd89fec"
+ENV JAVA_HOME="/opt/jbr"
+ENV PATH="${JAVA_HOME}/bin:${PATH}"
+
+RUN apt-get update -qq && \
+    apt-get install -qq -y --no-install-recommends ca-certificates wget && \
+    wget --quiet --output-document=/tmp/jbr.tar.gz \
+        "https://cache-redirector.jetbrains.com/intellij-jbr/jbr-${JBR_VERSION}-linux-x64-${JBR_BUILD}.tar.gz" && \
+    echo "${JBR_SHA512}  /tmp/jbr.tar.gz" | sha512sum -c - && \
+    mkdir -p "$JAVA_HOME" && \
+    tar -xzf /tmp/jbr.tar.gz -C "$JAVA_HOME" --strip-components=1 && \
+    rm -f /tmp/jbr.tar.gz && \
+    java -version && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
 
 # Timezone
 ENV TZ=America/Los_Angeles
@@ -61,7 +83,7 @@ RUN apt-get update -qq > /dev/null && \
         tar \
         zipalign \
         s3cmd \
-        python \
+        python3 \
         zlib1g-dev > /dev/null && \
     echo "set timezone" && \
     ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone && \
@@ -93,7 +115,7 @@ RUN echo "sdk tools ${ANDROID_SDK_TOOLS}" && \
 RUN mkdir --parents "$ANDROID_HOME/.android/" && \
     (echo '### User Sources for Android SDK Manager' > \
         "$ANDROID_HOME/.android/repositories.cfg" && \
-    (yes | ("$ANDROID_HOME"/cmdline-tools/bin/sdkmanager --sdk_root=${ANDROID_HOME} --licenses || true)))
+    ( (yes || true) | ("$ANDROID_HOME"/cmdline-tools/bin/sdkmanager --sdk_root=${ANDROID_HOME} --licenses || true)))
 
 #
 # https://developer.android.com/studio/command-line/sdkmanager.html
