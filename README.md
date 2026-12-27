@@ -1,6 +1,5 @@
 # Docker Android Build Tools
 
-[![build](https://img.shields.io/github/workflow/status/matheus-souza/docker-android-build-tools/Publish%20Docker%20image%20on%20Docker%20Hub)](https://github.com/matheus-souza/docker-android-build-tools/actions)
 [![Docker Image CI](https://github.com/matheus-souza/docker-android-build-tools/actions/workflows/publish-image-dockerhub.yml/badge.svg)](https://hub.docker.com/r/matheussouza/docker-android-build-tools)
 [![Codacy Badge](https://app.codacy.com/project/badge/Grade/d6a41afc8de34494b075ce42b6be8f19)](https://www.codacy.com/gh/matheus-souza/docker-android-build-tools/dashboard?utm_source=github.com&utm_medium=referral&utm_content=matheus-souza/docker-android-build-tools&utm_campaign=Badge_Grade)
 [![Docker Image Size](https://badgen.net/docker/size/matheussouza/docker-android-build-tools?icon=docker&label=image%20size)](https://hub.docker.com/r/matheussouza/docker-android-build-tools)
@@ -8,6 +7,18 @@
 ## Introduction
 
 An optimized **Docker** image that includes the **Android SDK**.
+
+**Problem:** every Android CI job installs the SDK, a JDK and fastlane
+before it can build. That is slow, and the versions drift between projects.
+
+**Solution:** one public image with everything preinstalled, built from the
+`Dockerfile` in this repository and published to Docker Hub by GitHub Actions.
+A `slim` variant skips the Android SDK.
+
+**Result:** 400+ pulls on
+[Docker Hub](https://hub.docker.com/r/matheussouza/docker-android-build-tools).
+The JDK is JetBrains Runtime 21, the same one Android Studio uses, so CI
+builds match local builds.
 
 ## What Is Inside
 
